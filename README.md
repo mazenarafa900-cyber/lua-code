@@ -1,9 +1,7 @@
 # lua-code
 
 
----------------------------------------------------------------------
---  CORE SYSTEM INITIALIZATION
----------------------------------------------------------------------
+
 
 local Players = game:GetService("Players")
 local DataStoreService = game:GetService("DataStoreService")
@@ -13,9 +11,7 @@ local RunService = game:GetService("RunService")
 local MoneyStore = DataStoreService:GetDataStore("playermoney")
 local event = ReplicatedStorage:WaitForChild("core")
 
----------------------------------------------------------------------
---  LOGGER
----------------------------------------------------------------------
+
 
 local function Log(msg)
 	print("[CORE LOG] " .. tostring(msg))
@@ -28,9 +24,7 @@ end
 Log("System Booting...")
 Log("Waiting for players to join...")
 
----------------------------------------------------------------------
---  CONFIG
----------------------------------------------------------------------
+
 
 local AUTO_SAVE_INTERVAL = 60         -- autosave every 60 seconds
 local MAX_MONEY_GAIN_PER_EVENT = 500  -- anti-exploit cap
@@ -43,9 +37,6 @@ local multipliers = {}
 -- cooldown tracking
 local cooldowns = {}
 
----------------------------------------------------------------------
---  PLAYER DATA LOADING
----------------------------------------------------------------------
 
 local function loadPlayerData(player)
 	Log("Loading data for " .. player.Name)
@@ -63,9 +54,7 @@ local function loadPlayerData(player)
 	end
 end
 
----------------------------------------------------------------------
---  PLAYER DATA SAVING
----------------------------------------------------------------------
+
 
 local function savePlayerData(player, value)
 	Log("Saving data for " .. player.Name .. " | Value: " .. tostring(value))
@@ -81,9 +70,7 @@ local function savePlayerData(player, value)
 	end
 end
 
----------------------------------------------------------------------
---  AUTOSAVE LOOP
----------------------------------------------------------------------
+
 
 task.spawn(function()
 	while true do
